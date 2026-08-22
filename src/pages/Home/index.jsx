@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import ImagemTmdb from '../../components/ImagemTmdb'
 import { carregarCatalogo } from '../../services/catalogo'
 import './home.css'
 
@@ -87,9 +88,7 @@ function Home() {
               <article className="card-titulo" key={`${titulo.media_type}-${titulo.id}`}>
                 <Link to={`/titulo/${titulo.media_type}/${titulo.id}`} aria-label={`Ver detalhes de ${titulo.titulo}`}>
                   <div className="card-imagem">
-                    {titulo.poster_path ? (
-                      <img src={`https://image.tmdb.org/t/p/w500${titulo.poster_path}`} alt={`Cartaz de ${titulo.titulo}`} loading="lazy" />
-                    ) : <div className="sem-imagem">PrimeFlix</div>}
+                    <ImagemTmdb caminho={titulo.poster_path} alt={`Cartaz de ${titulo.titulo}`} />
                     <span className="card-tipo">{titulo.media_type === 'movie' ? 'Filme' : 'Série'}</span>
                     <span className="card-nota">★ {(titulo.vote_average || 0).toFixed(1)}</span>
                   </div>

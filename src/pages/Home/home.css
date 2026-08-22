@@ -20,7 +20,9 @@ select { padding: 9px 32px 9px 11px; border: 1px solid var(--cor-borda); border-
 .card-titulo a { color: inherit; text-decoration: none; }
 .card-imagem { position: relative; aspect-ratio: 2 / 3; background: #181824; }
 .card-imagem img { width: 100%; height: 100%; object-fit: cover; }
-.sem-imagem { display: grid; width: 100%; height: 100%; place-items: center; color: #6d6d84; font-weight: 800; }
+.imagem-indisponivel { display: grid; width: 100%; height: 100%; align-content: center; justify-items: center; gap: 5px; background: linear-gradient(145deg, #1f1b2e, #12121c); color: #77778d; text-align: center; }
+.imagem-indisponivel span { color: var(--cor-destaque-claro); font-weight: 900; letter-spacing: -.04em; }
+.imagem-indisponivel small { font-size: .65rem; }
 .card-tipo, .card-nota { position: absolute; top: 10px; padding: 5px 8px; border-radius: 7px; backdrop-filter: blur(8px); font-size: .7rem; font-weight: 800; }
 .card-tipo { left: 10px; background: rgba(109, 40, 217, .9); }
 .card-nota { right: 10px; background: rgba(8, 8, 14, .82); color: #facc15; }
