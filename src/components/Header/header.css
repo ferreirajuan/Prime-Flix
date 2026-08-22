@@ -1,25 +1,10 @@
-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    width: 100%;
-    height: 60px;
-    background-color: #000000;
-}
-
-.logo {
-    text-decoration: none;
-    font-size: 30px;
-    cursor: pointer;
-    color: #FFF;
-    font-weight: bold;
-}
-
-.favoritos {
-    text-decoration: none;
-    cursor: pointer;
-    background-color: #FFF;
-    padding: 5px 14px;
-    color: #000000;
-    border-radius: 4px;
-}
+header { position: sticky; top: 0; z-index: 100; width: 100%; border-bottom: 1px solid rgba(255,255,255,.07); background: rgba(9, 9, 15, .82); backdrop-filter: blur(18px); }
+.header-conteudo { display: flex; width: min(100% - 32px, 1240px); min-height: 68px; margin: 0 auto; align-items: center; justify-content: space-between; gap: 16px; }
+.logo { color: var(--cor-texto); font-size: clamp(1.25rem, 4vw, 1.75rem); font-weight: 900; letter-spacing: -.06em; text-decoration: none; }
+.logo span { color: var(--cor-destaque-claro); }
+header nav { display: flex; align-items: center; gap: 6px; }
+header nav a { padding: 9px 11px; border-radius: 9px; color: var(--cor-texto-suave); font-size: .86rem; font-weight: 700; text-decoration: none; transition: .2s; }
+header nav a:hover, header nav a.active { background: var(--cor-superficie-elevada); color: var(--cor-texto); }
+header nav .favoritos { background: var(--cor-destaque); color: white; }
+header nav .favoritos:hover, header nav .favoritos.active { background: #6d28d9; }
+@media (min-width: 600px) { header nav { gap: 10px; } header nav a { padding: 10px 16px; font-size: .95rem; } }
