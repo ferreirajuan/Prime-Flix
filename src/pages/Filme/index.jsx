@@ -1,67 +1,84 @@
-import { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
-import './filme-info.css';
-
+import { useEffect, useRef, useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import api from '../../services/api'
+import './filme-info.css'
 
 function Filme() {
-  const { id } = useParams({});
-  const navigate = useNavigate();
-  const [filme, setFilme] = useState();
-  const [loading, setLoading] = useState(true);
+  const { id, mediaType = 'movie' } = useParams()
+  const navigate = useNavigate()
+  const [titulo, setTitulo] = useState()
+  const [loading, setLoading] = useState(true)
+  const [notificacao, setNotificacao] = useState(null)
+  const notificacaoTimer = useRef(null)
 
-  useEffect(()=>{
-    async function loadFilme() {
-      const response = await api.get(`/movie/${id}`, {
-        params:{
-          language: "pt-BR",
-        },
-        headers: {
-          Authorization: `Bearer ${import.meta.env.VITE_TMDB_ACCESS_TOKEN}`,
-          accept: 'application/json'
-        }
-      })
-      .then((response)=>{
-        setFilme(response.data)
-        setLoading(false)
-      })
-      .catch(()=>{
-        console.log("Filme não encontrado")
-        navigate('/',{ replace: true });
-        return;
-      })
+  useEffect(() => {
+    const controller = new AbortController()
+    async function carregarTitulo() {
+      try {
+        const response = await api.get(`/${mediaType}/${id}`, { params: { language: 'pt-BR' }, signal: controller.signal })
+        setTitulo({ ...response.data, media_type: mediaType })
+      } catch (error) {
+        if (error.name !== 'CanceledError') navigate('/', { replace: true })
+      } finally {
+        if (!controller.signal.aborted) setLoading(false)
+      }
     }
+    carregarTitulo()
+    return () => controller.abort()
+  }, [navigate, id, mediaType])
 
-    loadFilme();
+  useEffect(() => () => clearTimeout(notificacaoTimer.current), [])
 
-    return () =>{
-      console.log("Componente demostando")
-    }
-  }, [navigate, id])
-
-
-  if(loading){
-    return(
-      <div className="filme-info">
-        <h1>Carregando detalhes...</h1>
-      </div>
-    )
+  function exibirNotificacao(mensagem, tipo) {
+    clearTimeout(notificacaoTimer.current)
+    setNotificacao({ mensagem, tipo })
+    notificacaoTimer.current = setTimeout(() => setNotificacao(null), 3000)
   }
+
+  function salvarTitulo() {
+    const listaSalva = JSON.parse(localStorage.getItem('@primeflix')) || []
+    const jaExiste = listaSalva.some((item) => item.id === titulo.id && (item.media_type || 'movie') === mediaType)
+    if (jaExiste) {
+      exibirNotificacao('Este título já está na sua lista.', 'aviso')
+      return
+    }
+    listaSalva.push(titulo)
+    localStorage.setItem('@primeflix', JSON.stringify(listaSalva))
+    exibirNotificacao('Título salvo com sucesso!', 'sucesso')
+  }
+
+  if (loading) return <main className="detalhes-loading">Carregando detalhes...</main>
+  if (!titulo) return null
+
+  const nome = titulo.title || titulo.name
+  const data = titulo.release_date || titulo.first_air_date
+  const generos = titulo.genres?.map((genero) => genero.name).join(' • ')
+
   return (
-    <div className="filme-info">
-      <h1>{filme.title}</h1>
-      <img src={`https://image.tmdb.org/t/p/original/${filme.backdrop_path}`} alt="{filme.title}"/>
-      <h3>Sinopse</h3>
-      <span>{filme.overview}</span>
-      <strong>Avaliação: {filme.vote_average.toFixed(1)} / 10</strong>
-      <div className="area-buttons">
-        <button>Salvar</button>
-        <button>
-          <a target="_blank" rel="external" href={`https://youtube.com/results?search_query=${filme.title} Trailer`}>Trailer</a>
-        </button>
-      </div>
-    </div>
-  );
+    <main className="detalhes">
+      {notificacao && <div className={`notificacao notificacao-${notificacao.tipo}`} role="status" aria-live="polite"><span className="notificacao-icone" aria-hidden="true">{notificacao.tipo === 'sucesso' ? '✓' : '!'}</span>{notificacao.mensagem}</div>}
+      <div className="detalhes-fundo" style={titulo.backdrop_path ? { backgroundImage: `url(https://image.tmdb.org/t/p/original${titulo.backdrop_path})` } : undefined} />
+      <section className="detalhes-conteudo">
+        <Link className="voltar" to="/">← Voltar ao catálogo</Link>
+        <div className="detalhes-grid">
+          <div className="detalhes-poster">
+            {titulo.poster_path ? <img src={`https://image.tmdb.org/t/p/w500${titulo.poster_path}`} alt={`Cartaz de ${nome}`} /> : <div className="poster-vazio">PrimeFlix</div>}
+          </div>
+          <div className="detalhes-info">
+            <span className="detalhes-tipo">{mediaType === 'movie' ? 'Filme' : 'Série'}</span>
+            <h1>{nome}</h1>
+            <div className="detalhes-meta"><span>★ {(titulo.vote_average || 0).toFixed(1)}</span><span>{data?.slice(0, 4) || 'Sem data'}</span>{generos && <span>{generos}</span>}</div>
+            <h2>Sinopse</h2>
+            <p>{titulo.overview || 'A sinopse deste título ainda não está disponível.'}</p>
+            <div className="area-buttons">
+              <button className="botao-primario" type="button" onClick={salvarTitulo}>+ Minha lista</button>
+              <a className="botao-secundario" target="_blank" rel="noreferrer" href={`https://youtube.com/results?search_query=${encodeURIComponent(`${nome} trailer`)}`}>Assistir trailer ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  )
 }
 
-export default Filme;
+export default Filme

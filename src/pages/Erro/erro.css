@@ -1,20 +1,4 @@
-.not-found {
-    width: 100%;
-    height: calc(100vh - 60px);
-    display:flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-}
-
-.not-found h1{
-    font-size: 120px;
-}
-
-.not-found a {
-    text-decoration: none;
-    background-color: #116feb;
-    color:#FFF;
-    padding: 20px;
-    margin-top:14px;
-}
+.not-found { display: flex; width: min(100% - 32px, 900px); min-height: calc(100vh - 68px); margin: 0 auto; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.not-found h1 { color: var(--cor-destaque-claro); font-size: clamp(6rem, 25vw, 12rem); line-height: .8; letter-spacing: -.08em; }
+.not-found h2 { margin-top: 22px; font-size: clamp(1.3rem, 5vw, 2rem); }
+.not-found a { margin-top: 22px; padding: 12px 18px; border-radius: 10px; background: var(--cor-destaque); color: white; font-weight: 800; text-decoration: none; }

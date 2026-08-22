@@ -1,56 +1,30 @@
-.filme-info {
-    margin: 0 auto;
-    margin-top: 10px;
-    display: flex;
-    flex-direction: column;
-    max-width: 800px;
-    padding: 0 8px;
-}
-
-.filme-info h1 {
-    margin: 14px 0;
-}
-
-.filme-info img {
-    border-radius: 8px;
-    width: 900px;
-    max-width: 100%;
-    max-height: 340px;
-    object-fit: cover;
-}
-
-.filme-info h3 {
-    margin: 14px;
-}
-
-.filme-info strong {
-    margin: 8px 0;
-}
-
-.area-buttons button {
-    margin-right: 12px;
-    margin-top: 14px;
-    margin-left: 0;
-    font-size: 20px;
-    border: 0;
-    outline: none;
-    padding: 12px;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: all 0.5s;
-}
-
-.area-buttons button:hover{
-    background-color: brown;
-    color: #fff;
-}
-
-.area-buttons a {
-    text-decoration: none;
-    color: #000;
-    transition: all 0.5s;
-}
-
-.area-buttons a:hover{
-    color:#FFF
-}
+.detalhes { position: relative; min-height: calc(100vh - 68px); overflow: hidden; }
+.detalhes-fundo { position: absolute; inset: 0 0 auto; height: 62vh; background-position: center 20%; background-size: cover; opacity: .28; mask-image: linear-gradient(to bottom, black 20%, transparent 100%); }
+.detalhes-fundo::after { position: absolute; inset: 0; background: linear-gradient(90deg, var(--cor-fundo), transparent 60%); content: ""; }
+.detalhes-conteudo { position: relative; width: min(100% - 32px, 1100px); margin: 0 auto; padding: 30px 0 64px; }
+.voltar { display: inline-block; margin-bottom: 28px; color: var(--cor-texto-suave); text-decoration: none; }
+.voltar:hover { color: var(--cor-texto); }
+.detalhes-grid { display: grid; gap: 28px; }
+.detalhes-poster { overflow: hidden; width: min(72vw, 300px); aspect-ratio: 2/3; margin: 0 auto; border: 1px solid var(--cor-borda); border-radius: 20px; background: var(--cor-superficie); box-shadow: 0 24px 70px rgba(0,0,0,.45); }
+.detalhes-poster img { width: 100%; height: 100%; object-fit: cover; }
+.poster-vazio { display: grid; height: 100%; place-items: center; color: var(--cor-texto-suave); font-weight: 800; }
+.detalhes-info { align-self: center; }
+.detalhes-tipo { color: var(--cor-destaque-claro); font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.detalhes-info h1 { margin-top: 10px; font-size: clamp(2.1rem, 7vw, 4.5rem); line-height: 1.02; letter-spacing: -.05em; }
+.detalhes-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 18px 0 30px; color: var(--cor-texto-suave); }
+.detalhes-meta span:first-child { color: #facc15; font-weight: 800; }
+.detalhes-info h2 { margin-bottom: 10px; font-size: 1.05rem; }
+.detalhes-info p { max-width: 680px; color: #c3c3d1; line-height: 1.75; }
+.area-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.area-buttons button, .area-buttons a { display: inline-flex; align-items: center; justify-content: center; padding: 13px 18px; border: 1px solid transparent; border-radius: 10px; cursor: pointer; font-weight: 800; text-decoration: none; transition: .2s; }
+.botao-primario { background: var(--cor-destaque); color: white; }
+.botao-primario:hover { background: #6d28d9; transform: translateY(-2px); }
+.botao-secundario { border-color: var(--cor-borda) !important; background: rgba(26,26,39,.8); color: var(--cor-texto); }
+.botao-secundario:hover { border-color: #5b4ba0 !important; }
+.detalhes-loading { display: grid; min-height: calc(100vh - 68px); place-items: center; color: var(--cor-texto-suave); }
+.notificacao { position: fixed; top: 86px; right: 16px; z-index: 1000; display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 32px); padding: 14px 18px; border: 1px solid; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.3); font-weight: 700; animation: mostrar-notificacao .25s ease-out; }
+.notificacao-sucesso { border-color: #15803d; background: #052e16; color: #bbf7d0; }
+.notificacao-aviso { border-color: #d97706; background: #451a03; color: #fde68a; }
+.notificacao-icone { display: grid; width: 24px; height: 24px; flex-shrink: 0; place-items: center; border: 2px solid currentColor; border-radius: 50%; font-size: .8rem; }
+@keyframes mostrar-notificacao { from { opacity: 0; transform: translateY(-10px); } }
+@media (min-width: 760px) { .detalhes-conteudo { padding-top: 48px; } .detalhes-grid { grid-template-columns: minmax(240px, 320px) 1fr; gap: clamp(36px, 6vw, 76px); } .detalhes-poster { width: 100%; } .notificacao { right: 24px; } }

@@ -1,10 +1,15 @@
 import './header.css'
-import { Link } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 function Header(){
     return (
         <header>
-            <Link className='logo' to="/">Prime Flix</Link>
-            <Link className='favoritos' to='/favoritos'>Meus Filmes</Link>
+            <div className="header-conteudo">
+                <Link className='logo' to="/"><span>Prime</span>Flix</Link>
+                <nav aria-label="Navegação principal">
+                    <NavLink to="/" end>Explorar</NavLink>
+                    <NavLink className='favoritos' to='/favoritos'>Minha lista</NavLink>
+                </nav>
+            </div>
         </header>
     )
 }

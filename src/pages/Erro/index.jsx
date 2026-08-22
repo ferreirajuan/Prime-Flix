@@ -5,8 +5,8 @@ function Erro(){
     return(
         <div className="not-found">
             <h1>404</h1>
-            <h2>Pagina não encotrada</h2>
-            <Link to="/">Veja todos filmes!</Link>
+            <h2>Página não encontrada</h2>
+            <Link to="/">Voltar ao catálogo</Link>
         </div>
     )
 }
